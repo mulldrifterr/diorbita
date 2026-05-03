@@ -1,12 +1,6 @@
-// Script assets have changed for v2.3.0 see
-// https://help.yoyogames.com/hc/en-us/articles/360005277377 for more information
-// Script assets have changed for v2.3.0 see
-// https://help.yoyogames.com/hc/en-us/articles/360005277377 for more information
-
-// macros include semicolons in their definitions. for why ? couldn't say
 #macro tau 2 * pi
 #macro deg_rad_conv_factor pi / 180
-#macro line_intersect_struct {position : new Vector2(), linesCross: false, linesCrossWithinGiven: false}
+#macro line_intersect_struct {position : new Vector2(), altPosition: new Vector2(), linesCross: false, linesCrossWithinGiven: false}
 
 
 function distance_squared(_x1, _x2, _y1, _y2)
@@ -46,7 +40,7 @@ function rad_to_deg(_rad_angle)
 	return _rad_angle / deg_rad_conv_factor;
 }
 
-function Vector2(_x, _y) constructor
+function Vector2(_x = 0, _y = 0) constructor
 {	
 	x = _x;
 	y = _y;
@@ -141,6 +135,11 @@ function Vector2(_x, _y) constructor
 	static distance_to = function(_vec)
 	{
 		return distance(x, _vec.x, y, _vec.y);
+	}
+	
+	static rotate = function(_angle)
+	{
+		return apply_rotation_matrix(self, construct_rotation_matrix(_angle));
 	}
 }
 
@@ -240,25 +239,25 @@ function line_intersection(_line1a, _line1b, _line2a, _line2b)
 	var rise2 = _line2a.y - _line2b.y;
 	var run2 = _line2b.x - _line2a.x;
 	
-	var determinant = rise1 * run2 - rise2 * rise1;
+	var determinant = rise1 * run2 - rise2 * run1;
 	
 	var line1 = rise1*_line1a.x + run1*_line1a.y;
-	var line2 = rise2*_line2a.x + run1*_line2a.y;
+	var line2 = rise2*_line2a.x + run2*_line2a.y;
 	
 	var intersection = line_intersect_struct;
 	
 	if (determinant != 0)
 	{
-		linesCross = true;
-		intersection.x = (run2 * line1 - run1 * line2) / determinant;
-		intersection.y = (rise1 * line2 - rise2 * line1) / determinant;
+		intersection.linesCross = true;
+		intersection.position.x = (run2 * line1 - run1 * line2) / determinant;
+		intersection.position.y = (rise1 * line2 - rise2 * line1) / determinant;
 		
 		// Given sections intersect if the intersection point's x is within the intersection
 		// of the two rectangles created by the four points given
 		if (
-			intersection.x >= max(min(_line1a.x, _line1b.x), min(_line2a.x, _line2b.x))
+			intersection.position.x >= max(min(_line1a.x, _line1b.x), min(_line2a.x, _line2b.x))
 			&&
-			intersection.x <= min(max(_line1a.x, _line1b.x), max(_line2a.x, _line2b.x)))
+			intersection.position.x <= min(max(_line1a.x, _line1b.x), max(_line2a.x, _line2b.x)))
 		{
 			intersection.linesCrossWithinGiven = true;
 		}
@@ -336,12 +335,37 @@ function glerp(a, b, t)
 	return a + t * (b - a);
 }
 
+function glamp(_min, _max, val)
+{
+	if (val < _min)
+	{
+		return _min;
+	}
+	
+	if (val > _max)
+	{
+		return _max;
+	}
+	
+	return val;
+}
+
 function point_lerp(p1, p2, t)
 {
 	return {
 		x : glerp(p1.x, p2.x, t),
 		y : glerp(p1.y, p2.y, t),
 	}
+}
+
+function frame_independent_damping_constant(dampingPerFrame, frameRate = 60) 
+{
+	return exp(ln(1 / dampingPerFrame) * -frameRate);
+}
+
+function apply_damp(a, b, delta, s)
+{
+	return glerp(b, a, power(s, delta));
 }
 
 function ease(_x, curve)
@@ -418,4 +442,110 @@ function bezier_ease_in_out(t)
 	return glerp(glerp(0, t, t), glerp(t, 1, t),t);
 }
 
+
+// https://mathworld.wolfram.com/Circle-LineIntersection.html
+function circle_line_intersection(_pointA, _pointB, _circleOrigin, _circleRadius)
+{
+	// points relative to circle origin
+	// a - b gives b -> a
+	var _pa = _pointA.copy().subtract(_circleOrigin);
+	var _pb = _pointB.copy().subtract(_circleOrigin);
+	
+	var out = line_intersect_struct;
+	var dxy = _pb.copy().subtract(_pa);
+	var dr2 = dxy.get_length_squared();
+	var D = _pa.x * _pb.y - _pb.x * _pa.y;
+	
+	var discriminant = sqr(_circleRadius) * dr2 - sqr(D);
+	if (discriminant < 0)
+	{
+		return out;
+	}
+	
+	out.linesCross = true;
+	var xLHS = D * dxy.y / dr2;
+	var yLHS = -D * dxy.x / dr2;
+	var xRHS = 0;
+	var yRHS = 0;
+	if (discriminant == 0)
+	{
+		out.position.x = xLHS;
+		out.position.y = yLHS;
+		out.position.add(_circleOrigin);
+	}
+	else
+	{
+		xRHS = sign(dxy.y) * dxy.x * sqrt(discriminant) / dr2;
+		yRHS = abs(dxy.y) * sqrt(discriminant) / dr2;
+		
+		var p1 = new Vector2(xLHS + xRHS, yLHS + yRHS);
+		var p2 = new Vector2(xLHS - xRHS, yLHS - yRHS);
+		
+		var p1SegmentCheck = p1.x < max(_pa.x, _pb.x) and p1.x > min(_pa.x, _pb.x);
+		var p2SegmentCheck = p2.x < max(_pa.x, _pb.x) and p2.x > min(_pa.x, _pb.x);
+		var p1Closer = p1.distance_squared_to(_pa) < p2.distance_squared_to(_pa);
+		
+		// magical
+		if ((p1SegmentCheck && !p2SegmentCheck) || (p1SegmentCheck && p1Closer) || (!p2SegmentCheck && p1Closer))
+		{
+			out.position = p1;
+			out.altPosition = p2;
+		}
+		else
+		{
+			out.position = p2;
+			out.altPosition = p1;
+		}
+		
+		out.position.add(_circleOrigin);
+		out.altPosition.add(_circleOrigin);
+		
+		out.linesCrossWithinGiven = p1SegmentCheck || p2SegmentCheck;
+	}
+	
+	return out;
+}
+
+// https://mathworld.wolfram.com/RotationMatrix.html
+function construct_rotation_matrix(_theta)
+{
+	var s = sin(_theta);
+	var c = cos(_theta);
+	// deviates from normal by a factor of [1, -1, -1, 1] b/c -y is up in gml
+	return [c, s, -s, c];
+}
+
+function apply_rotation_matrix(_vec, _mx)
+{
+	var _x = _vec.x * _mx[0] - _vec.y * _mx[1];
+	var _y = _vec.x * _mx[2] - _vec.y * _mx[3];
+	_vec.x = _x;
+	_vec.y = _y;
+	return _vec;
+}
+
+function point_in_polygon(_point, _polygon)
+{
+	// segment from point to right
+	var rayA = _point;
+	var rayB = new Vector2(room_width, 0);
+	rayB.add(rayA);
+	
+	var intersections = 0;
+	
+	for (i = 0; i < array_length(_polygon); ++i)
+	{
+		var j = (i == array_length(_polygon) - 1) ? 0 : i + 1;
+		
+		if (line_intersection(rayA, rayB, _polygon[i], _polygon[j]).linesCrossWithinGiven)
+		{
+			intersections++;
+		}
+	}
+	
+	// if odd, inside polygon
+	return (intersections % 2 != 0);
+}
+
+// Set up random
 randomise();

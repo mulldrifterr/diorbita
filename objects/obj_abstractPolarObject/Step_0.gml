@@ -13,7 +13,7 @@ if (wentThroughCentre)
 	positionLength *= -1;
 	positionAngle += 0.5 * tau;
 	velocityLength *= -1;
-	velocityAngle *= -1;
+	//velocityAngle *= -1;
 }
 
 // clamp angle between 0 -> tau

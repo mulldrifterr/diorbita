@@ -1,6 +1,5 @@
 /// General
 roomCentre = new Vector2(room_width / 2, room_height / 2);
-depth = -10;
 bgColor = make_color_rgb(16,12,28);
 backgroundLayerId = layer_background_get_id(layer_get_id("Background"));
 layer_background_blend(backgroundLayerId, bgColor);
@@ -18,12 +17,13 @@ enum STATES
 	GAME = 4,
 	WIN = 5,
 	LOSE = 6,
+	PAUSE = 7,
 };
 
 state = 0;
 
 // Globals Setup
-global.timeScale = 1 / 60;
+global.timeScale = 1/60;
 global.frameCount = 0;
 
 /// Title
@@ -98,19 +98,20 @@ points = [
 	{x:3.972, y:0.053},
 	{x:4.08, y:0.23},
 	{x:4.025, y:0.374},
-];
+	];
 min_x = 0.296;
 max_x = 4.152;
 max_y = 1.444;
 
 lines = [];
-frameCount = 0;
-animFinishedFrame = 120;
-pointEveryFrames = 6; // must be int. factor of animFinishedFrame
+animFinishedFrame = 150;
+pointEveryFrames = 8; // seems to have a direct correlation with framerate in the main menu. curious
 scaleStart = 300;
 scale = scaleStart;
 scaleEnd = 75;
 titleOutlineWidth = 10;
+amplitude = 0;
+endAmplitude = 0.075;
 
 for (i = 0; i < array_length(points) / 4; ++i)
 {
@@ -131,17 +132,17 @@ draw_title = function(width = 1)
 		// Draw stored points
 		for (j = 0; j < array_length(lines[i]) - 1; ++j)
 		{
-			var p1 = position.copy().add(p2vec(lines[i][j], true).multiply(scale));
-			var p2 = position.copy().add(p2vec(lines[i][j + 1], true).multiply(scale));
+			var p1 = position.copy().add(get_point(i, j));
+			var p2 = position.copy().add(get_point(i, j+1));
 			draw_line_width(p1.x - 1, p1.y - 1, p2.x - 1, p2.y - 1, width);
 		}
 		
 		// Draw to current time on bezier curve
 		if (global.frameCount < animFinishedFrame)
 		{
-			var p1 = position.copy().add(p2vec(lines[i][array_length(lines[i]) - 1], true).multiply(scale));
+			var p1 = position.copy().add(get_point(i, array_length(lines[i]) - 1));
 			var p2 = cubic_bezier(points[4*i], points[4*i+1], points[4*i+2], points[4*i+3], t);
-			p2 = position.copy().add(p2vec(p2, true).multiply(scale));
+			p2 = position.copy().add(point_to_wobbly_point(p2vec(p2, true).multiply(scale), amplitude, global.frameCount / 60));
 			draw_line_width(p1.x - 1, p1.y - 1, p2.x - 1, p2.y - 1, width);
 		}
 		
@@ -149,19 +150,37 @@ draw_title = function(width = 1)
 		if (width > 1)
 		{
 			// First stored point
-			var p = position.copy().add(p2vec(lines[i][0], true).multiply(scale));
+			var p = position.copy().add(get_point(i, 0));
 			draw_circle(p.x - 1, p.y - 1, width / 2, false);
 			// Last stored point
-			p = position.copy().add(p2vec(lines[i][array_length(lines[i]) - 1], true).multiply(scale));
+			p = position.copy().add(get_point(i, array_length(lines[i]) - 1));
 			draw_circle(p.x - 1, p.y - 1, width / 2, false);
 		}
 	}
 }
 
-position_from_scale();
+point_to_wobbly_point = function(_p, _a, _t)
+{
+	// this is REALLY SLOW. but whatever
+	return {
+		x: _p.x + _a * sin(_t + _p.y),
+		y: _p.y + _a * sin(_t + _p.x)
+		};
+}
 
+get_point = function(i, j)
+{
+	var point = lines[i][j];
+	// Animate
+	point = point_to_wobbly_point(point, amplitude, global.frameCount / 60);
+	// Flip vertically, scale
+	return p2vec(point, true).multiply(scale);
+}
+
+// Move self and thus title
+position_from_scale();
 
 /// Background
 visibleRadius = 0.0;
-bgSegments = 32; // MUST be div/ 4
+bgSegments = 48; // MUST be div/ 4
 outline = false; //debug

@@ -1,5 +1,4 @@
-/// @description Insert description here
-// You can write your code in this editor
+/// @description Tweenings and Game State Handling (NOT gamestate. very different)
 
 ++global.frameCount;
 
@@ -25,6 +24,7 @@ if (state == STATES.SPLASH)
 		scale = glerp(scaleStart, scaleEnd, t);
 		position_from_scale();
 		visibleRadius = glerp(0, room_height / 2, t);
+		amplitude = glerp(0, endAmplitude, t);
 	
 		with obj_abstractButton
 		{
@@ -36,22 +36,86 @@ if (state == STATES.SPLASH)
 			state = STATES.MENU;
 		}
 	}
-} else if (state == STATES.MENU)
+} else if (state == STATES.QUIT)
 {
-	// Menu stuff. i think this is mostly fine being empty but i'll remove
-	// this comment if that ends up not being the case
-} else if (state == STATES.QUIT) {
-	var _t = (global.frameCount - actionFrame) / actionLength;
-	t = ease(_t, 2);
+	window_set_cursor(cr_default);
+	t = (global.frameCount - actionFrame) / actionLength;
 	
-	visibleRadius = glerp(room_height / 2, 0, t);
+	// Shrink spotlight
+	visibleRadius = glerp(room_height / 2, 0, ease(t, 2));
+	// Move Buttons
 	with obj_abstractButton
 	{
-		changePosition(1 - other.t);
+		changePosition(1 - ease(other.t, 2));
+	}
+	// Pause on black screen for 0.2 * actionLength
+	if (t >= 1.2)
+	{
+		// Then quit
+		game_end();
+	}
+} else if (state == STATES.GAMESTART)
+{
+	window_set_cursor(cr_none);
+	t = (global.frameCount - actionFrame) / actionLength;
+	// Shrink Spotlight
+	visibleRadius = glerp(room_height / 2, 0, ease(2 * t, 2));
+	// Move Buttons
+	with obj_abstractButton
+	{
+		changePosition(1 - ease(other.t, 2));
+	}
+	if (t >= 1)
+	{
+		draw_title = function() {}; // im crazy. for the record
+		lines = [];
+		state = STATES.GAME;
+		actionFrame = global.frameCount;
+		actionLength = 90;
+		obj_gameManager.startGame();
+	}
+} else if (state == STATES.GAME)
+{
+	t = (global.frameCount - actionFrame) / actionLength;
+	// Grow Spotlight
+	visibleRadius = glerp(0, room_height / 2, ease(2 * t, -2));
+	// gameManager HUD setup
+	obj_gameManager.hudSetupVal = t;
+} else if (state == STATES.LOSE)
+{
+	window_set_cursor(cr_default);
+	t = (global.frameCount - actionFrame) / actionLength;
+	// Return buttons
+	with obj_abstractButton
+	{
+		changePosition(ease(other.t, 2));
 	}
 	
-	if (_t >= 1.5)
+	if (t >= 1)
 	{
-		game_end();
+		state = STATES.MENU;
+	}
+} else if (state == STATES.WIN)
+{
+	t = (global.frameCount - actionFrame) / actionLength;
+	obj_gameManager.drawWin = true;
+	// you win message
+	// difficulty note
+	// init score
+	// health bonus
+	// accuracy bonus
+	// anim bonuses
+	// final score
+	// bring back buttons
+	
+	with obj_abstractButton
+	{
+		changePosition(ease(other.t * 4 - 3, 2));
+	}
+	
+	if (t >= 1)
+	{
+		state = STATES.MENU;
+		window_set_cursor(cr_default);
 	}
 }

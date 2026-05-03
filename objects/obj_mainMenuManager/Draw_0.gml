@@ -5,6 +5,7 @@ if (state == STATES.SPLASH || state == STATES.QUIT || state == STATES.MENU)
 	draw_title(titleOutlineWidth);	
 }
 
+// Title behind spotlight
 if (state == STATES.QUIT || state == STATES.GAMESTART)
 {
 	draw_set_color(c_white);
@@ -12,10 +13,10 @@ if (state == STATES.QUIT || state == STATES.GAMESTART)
 }
 
 /// Background
+draw_set_color(c_black);
 if (visibleRadius > 0)
 {
-	draw_set_color(outline ? c_white : c_black); // DEBUG
-	// Inner circle
+	// Inner circle / spotlight
 	for (i = 0; i < bgSegments; ++i)
 	{
 		var p1 = Vector2_from_angle(i / bgSegments * tau, visibleRadius);
@@ -60,15 +61,12 @@ if (visibleRadius > 0)
 	draw_triangle(central.x - 1, central.y - 1, -1, room_height - 1, room_width - 1, room_height - 1, outline);
 } else 
 {
-	draw_set_color(c_black);
 	draw_rectangle(0, 0, room_width, room_height, false);
 }
+draw_set_color(c_white);
 
-/// Title
+/// Title in front of spotlight
 if (state == STATES.SPLASH || state == STATES.MENU)
 {
-	draw_set_color(c_white);
 	draw_title();
 }
-
-draw_text(x, y, "testing texting 123");
