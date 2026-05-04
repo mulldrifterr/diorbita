@@ -134,7 +134,7 @@ draw_title = function(width = 1)
 		{
 			var p1 = position.copy().add(get_point(i, j));
 			var p2 = position.copy().add(get_point(i, j+1));
-			draw_line_width(p1.x - 1, p1.y - 1, p2.x - 1, p2.y - 1, width);
+			draw_line_width(p1.x + drawOBO, p1.y + drawOBO, p2.x + drawOBO, p2.y + drawOBO, width);
 		}
 		
 		// Draw to current time on bezier curve
@@ -143,7 +143,7 @@ draw_title = function(width = 1)
 			var p1 = position.copy().add(get_point(i, array_length(lines[i]) - 1));
 			var p2 = cubic_bezier(points[4*i], points[4*i+1], points[4*i+2], points[4*i+3], t);
 			p2 = position.copy().add(point_to_wobbly_point(p2vec(p2, true).multiply(scale), amplitude, global.frameCount / 60));
-			draw_line_width(p1.x - 1, p1.y - 1, p2.x - 1, p2.y - 1, width);
+			draw_line_width(p1.x + drawOBO, p1.y + drawOBO, p2.x + drawOBO, p2.y + drawOBO, width);
 		}
 		
 		// round edges
@@ -151,10 +151,10 @@ draw_title = function(width = 1)
 		{
 			// First stored point
 			var p = position.copy().add(get_point(i, 0));
-			draw_circle(p.x - 1, p.y - 1, width / 2, false);
+			draw_circle(p.x + drawOBO, p.y + drawOBO, width / 2, false);
 			// Last stored point
 			p = position.copy().add(get_point(i, array_length(lines[i]) - 1));
-			draw_circle(p.x - 1, p.y - 1, width / 2, false);
+			draw_circle(p.x + drawOBO, p.y + drawOBO, width / 2, false);
 		}
 	}
 }

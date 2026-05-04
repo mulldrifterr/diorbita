@@ -86,6 +86,7 @@
     {"resourceType":"GMFolder","resourceVersion":"1.0","name":"Managers","folderPath":"folders/Objects/Managers.yy","order":0,},
     {"resourceType":"GMFolder","resourceVersion":"1.0","name":"Obstacles","folderPath":"folders/Objects/Obstacles.yy","order":5,},
     {"resourceType":"GMFolder","resourceVersion":"1.0","name":"Asteroids","folderPath":"folders/Objects/Obstacles/Asteroids.yy","order":1,},
+    {"resourceType":"GMFolder","resourceVersion":"1.0","name":"Bullets","folderPath":"folders/Objects/Obstacles/Bullets.yy","order":2,},
     {"resourceType":"GMFolder","resourceVersion":"1.0","name":"UFOs","folderPath":"folders/Objects/Obstacles/UFOs.yy","order":0,},
     {"resourceType":"GMFolder","resourceVersion":"1.0","name":"Paths","folderPath":"folders/Paths.yy","order":3,},
     {"resourceType":"GMFolder","resourceVersion":"1.0","name":"Rooms","folderPath":"folders/Rooms.yy","order":9,},
@@ -96,7 +97,6 @@
     {"resourceType":"GMFolder","resourceVersion":"1.0","name":"Sprites","folderPath":"folders/Sprites.yy","order":0,},
     {"resourceType":"GMFolder","resourceVersion":"1.0","name":"Tile Sets","folderPath":"folders/Tile Sets.yy","order":1,},
     {"resourceType":"GMFolder","resourceVersion":"1.0","name":"Timelines","folderPath":"folders/Timelines.yy","order":7,},
-    {"resourceType":"GMFolder","resourceVersion":"1.0","name":"Bullets","folderPath":"folders/Objects/Obstacles/Bullets.yy","order":2,},
   ],
   "AudioGroups": [
     {"resourceType":"GMAudioGroup","resourceVersion":"1.3","name":"audiogroup_default","targets":-1,},

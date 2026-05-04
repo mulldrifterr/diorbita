@@ -11,7 +11,7 @@ for (i = 0; i < array_length(sprite); ++i)
 		apply_rotation_matrix(p1, mx);
 		apply_rotation_matrix(p2, mx);
 		
-		draw_line(x + p1.x - 1, y + p1.y - 1, x + p2.x - 1, y + p2.y - 1);
+		draw_line(x + p1.x + drawOBO, y + p1.y + drawOBO, x + p2.x + drawOBO, y + p2.y + drawOBO);
 	}
 }
 
@@ -30,5 +30,5 @@ for (i = 0; i < hp; ++i)
 	var p = new Vector2(scale * ((i + 0.5) / hpMax - 0.5), 0);
 	apply_rotation_matrix(p, mx);
 	
-	draw_circle(x + p.x - 1, y + p.y - 1, scale / 20, false);
+	draw_circle(x + p.x + drawOBO, y + p.y + drawOBO, scale / 20, false);
 }

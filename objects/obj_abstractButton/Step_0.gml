@@ -1,3 +1,5 @@
+event_inherited();
+
 var mousePosition = new Vector2(mouse_x, mouse_y);
 
 hovered = point_in_AABB(mousePosition, rect);

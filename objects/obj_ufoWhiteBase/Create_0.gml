@@ -18,7 +18,7 @@ hit = function(_bullet)
 	
 	if (hp == 0)
 	{
-		make_particles(40, layer, position, 1, 2, 200, 300, 0, pi, 0.7, 0.9, 0.5, 3.0, c_white);
+		make_particles(40, layer, position, 1, 2, 200, 300, 0, pi, 0.7, 0.9, 0.5, 3.0, c_white, tau);
 		audio_play_sound(snd_explosion, 0, false);
 		if (_bullet.source.object_index == obj_player.object_index)
 		{

@@ -42,26 +42,26 @@ if (visibleRadius > 0)
 		p1.add(roomCentre);
 		p2.add(roomCentre);
 		
-		draw_triangle(p1.x - 1, p1.y - 1, p2.x - 1, p2.y - 1, corner.x - 1, corner.y - 1, outline);
+		draw_triangle(p1.x + drawOBO, p1.y + drawOBO, p2.x + drawOBO, p2.y + drawOBO, corner.x + drawOBO, corner.y + drawOBO, outline);
 	}
 	
 	// Outer triangles
 	
 	// Right
 	var central = Vector2_from_angle(0, visibleRadius).add(roomCentre);
-	draw_triangle(central.x - 1, central.y - 1, room_width - 1, -1, room_width - 1, room_height - 1, outline);
+	draw_triangle(central.x + drawOBO, central.y + drawOBO, room_width + drawOBO, drawOBO, room_width + drawOBO, room_height + drawOBO, outline);
 	// Top
 	central = Vector2_from_angle(tau * 0.25, visibleRadius).add(roomCentre);
-	draw_triangle(central.x - 1, central.y - 1, -1, -1, room_width - 1, -1, outline);
+	draw_triangle(central.x + drawOBO, central.y + drawOBO, drawOBO, drawOBO, room_width + drawOBO, drawOBO, outline);
 	// Left
 	central = Vector2_from_angle(tau * 0.5, visibleRadius).add(roomCentre);
-	draw_triangle(central.x - 1, central.y - 1, -1, -1, -1, room_height - 1, outline);
+	draw_triangle(central.x + drawOBO, central.y + drawOBO, drawOBO, drawOBO, drawOBO, room_height + drawOBO, outline);
 	// Bottom
 	central = Vector2_from_angle(tau * 0.75, visibleRadius).add(roomCentre);
-	draw_triangle(central.x - 1, central.y - 1, -1, room_height - 1, room_width - 1, room_height - 1, outline);
+	draw_triangle(central.x + drawOBO, central.y + drawOBO, drawOBO, room_height + drawOBO, room_width + drawOBO, room_height + drawOBO, outline);
 } else 
 {
-	draw_rectangle(0, 0, room_width, room_height, false);
+	draw_rectangle(-1, -1, room_width + 1, room_height + 1, false);
 }
 draw_set_color(c_white);
 

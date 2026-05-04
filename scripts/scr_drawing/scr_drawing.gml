@@ -1,3 +1,9 @@
+// offset for all draw functions.
+// draw() is platform dependent: some platforms have the top-left pixel as (0,0), others as (1,1).
+// windows = -1
+// html = 0
+#macro drawOBO -1
+
 function draw_arc(_origin, _radius, _startAngle = 0, _endAngle = tau, _width = 1, _rounded = false, _segments = 16)
 {
 	var lastPoint = undefined;
@@ -7,17 +13,16 @@ function draw_arc(_origin, _radius, _startAngle = 0, _endAngle = tau, _width = 1
 		
 		if (_rounded)
 		{
-			draw_circle(point.x - 1, point.y - 1, _width / 2, false);
+			draw_circle(point.x + drawOBO, point.y + drawOBO, _width / 2, false);
 		}
 		
 		if (!is_undefined(lastPoint))
 		{
-			draw_line_width(point.x - 1, point.y - 1, lastPoint.x - 1, lastPoint.y - 1, _width);
+			draw_line_width(point.x + drawOBO, point.y + drawOBO, lastPoint.x + drawOBO, lastPoint.y + drawOBO, _width);
 			if (_endAngle - _startAngle == tau || i != _segments || _rounded)
 			{
 				// full circle or not last point (or ignore)
-				// fix little gaps between lines
-				draw_circle(point.x - 1, point.y - 1, _width / 2, false);
+				draw_circle(point.x + drawOBO, point.y + drawOBO, _width / 2, false);
 			}
 		}
 		
@@ -32,6 +37,6 @@ function draw_equ_triangle(_origin, _radius, _rotation = tau / 4, _outline = fal
 	var p2 = Vector2_from_angle(_rotation + tau / 3, _radius).add(_origin);
 	var p3 = Vector2_from_angle(_rotation - tau / 3, _radius).add(_origin);
 	
-	draw_triangle(p1.x - 1, p1.y - 1, p2.x - 1, p2.y - 1, p3.x - 1, p3.y - 1, _outline);
+	draw_triangle(p1.x + drawOBO, p1.y + drawOBO, p2.x + drawOBO, p2.y + drawOBO, p3.x + drawOBO, p3.y + drawOBO, _outline);
 }
 

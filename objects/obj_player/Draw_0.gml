@@ -8,7 +8,7 @@ draw_set_color(obj_mainMenuManager.bgColor);
 var p1 = Vector2_from_angle(positionAngle, size + outlineDist).add(position);
 var p2 = Vector2_from_angle(positionAngle + tau / 3, size + outlineDist).add(position);
 var p3 = Vector2_from_angle(positionAngle - tau / 3, size + outlineDist).add(position);
-draw_triangle(p1.x - 1, p1.y - 1, p2.x - 1, p2.y - 1, p3.x - 1, p3.y - 1, false);
+draw_triangle(p1.x + drawOBO, p1.y + drawOBO, p2.x + drawOBO, p2.y + drawOBO, p3.x + drawOBO, p3.y + drawOBO, false);
 draw_set_color(c_white);
 
 
@@ -20,7 +20,7 @@ if (invincible)
 p1 = Vector2_from_angle(positionAngle, size).add(position);
 p2 = Vector2_from_angle(positionAngle + tau / 3, size).add(position);
 p3 = Vector2_from_angle(positionAngle - tau / 3, size).add(position);
-draw_triangle(p1.x - 1, p1.y - 1, p2.x - 1, p2.y - 1, p3.x - 1, p3.y - 1, false);
+draw_triangle(p1.x + drawOBO, p1.y + drawOBO, p2.x + drawOBO, p2.y + drawOBO, p3.x + drawOBO, p3.y + drawOBO, false);
 
 // Ammo Display
 if (!invincible)
@@ -34,7 +34,7 @@ if (!invincible)
 		}
 		var circlePos = Vector2_from_angle(positionAngle + tau / 4, size * ammoDisplayOffsetsH[i]).add(basePos);
 	
-		draw_circle(circlePos.x - 1, circlePos.y - 1, size * ammoDisplayRadius, false);
+		draw_circle(circlePos.x + drawOBO, circlePos.y + drawOBO, size * ammoDisplayRadius, false);
 	}
 }
 

@@ -1,1 +1,1 @@
-draw_circle(x, y, radius, false);
+draw_circle(x + drawOBO, y + drawOBO, radius, false);

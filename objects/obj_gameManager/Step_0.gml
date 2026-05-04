@@ -47,6 +47,7 @@ if (tutorialState != TUTORIAL_STATES.NONE)
 	else if (tutorialState == TUTORIAL_STATES.SHOOT)
 	{
 		// Show space bar.
+		obj_tutorialInput.visible = true;
 		obj_tutorialInput.image_alpha = t;
 		obj_tutorialInput.sprite_index = spr_tutorialShoot;
 		if (instance_number(obj_abstractAsteroid) == 0)

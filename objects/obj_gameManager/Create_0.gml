@@ -79,7 +79,8 @@ bgObstacles = [
 	obj_ufoGreenLarge,
 	obj_ufoGreenSmall,
 ];
-for (i=0; i < 4; ++i)
+bgObstacleCount = 4;
+for (i = 0; i < bgObstacleCount; ++i)
 {
 	spawnObstacle(bgObstacles[random_range(0, array_length(bgObstacles) - 1)]);
 }
