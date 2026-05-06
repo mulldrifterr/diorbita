@@ -73,36 +73,44 @@ else if (play)
 	waveTime += global.timeScale;
 	nextObstacleTime += global.timeScale;
 	
-	if (nextObstacleIdx < array_length(waves[waveN]) && nextObstacleTime >= waves[waveN][nextObstacleIdx].time)
+	if (nextObstacleIdx < array_length(waves[difficulty][waveN]) && nextObstacleTime >= waves[difficulty][waveN][nextObstacleIdx].time)
 	{
-		nextObstacleTime -= waves[waveN][nextObstacleIdx].time;
-		spawnObstacle(waves[waveN][nextObstacleIdx].obj);
+		nextObstacleTime -= waves[difficulty][waveN][nextObstacleIdx].time;
+		spawnObstacle(waves[difficulty][waveN][nextObstacleIdx].obj);
 		++nextObstacleIdx;
 	}
 	
 	// detect empty screen
-	var screenClear = instance_number(obj_abstractUfo) == 0 && instance_number(obj_abstractAsteroid) == 0 && nextObstacleIdx >= array_length(waves[waveN]);
+	var screenClear = instance_number(obj_abstractUfo) == 0 && instance_number(obj_abstractAsteroid) == 0;
 	
 	if (screenClear)
 	{
-		if (waveN != array_length(waves) - 1)
+		if (nextObstacleIdx >= array_length(waves[difficulty][waveN]))
 		{
-			// Game Not Over
-			waveN++;
-			nextObstacleIdx = 0;
-			nextObstacleTime = 0;
-		
-			// Give player health back
-			playerHealth += 0.5;
-			if (playerHealth > playerMaxHealth)
+			// Wave over
+			if (waveN != array_length(waves[difficulty]) - 1)
 			{
-				playerHealth = playerMaxHealth;
+				// Game Not Over
+				waveN++;
+				nextObstacleIdx = 0;
+				nextObstacleTime = 0;
+		
+				// Give player health back
+				playerHealth += playerRecoveryAmnt[difficulty];
+				if (playerHealth > playerMaxHealth)
+				{
+					playerHealth = playerMaxHealth;
+				}
+			}
+			else if (obj_mainMenuManager.state != STATES.WIN)
+			{
+				playerWin();
 			}
 		}
-		else if (obj_mainMenuManager.state != STATES.WIN)
+		else
 		{
-			playerWin();
+			// wave not over: speed up next obstacle
+			nextObstacleTime = waves[difficulty][waveN][nextObstacleIdx].time;
 		}
-		
 	}
 }

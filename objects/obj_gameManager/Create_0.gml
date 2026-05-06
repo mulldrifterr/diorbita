@@ -115,7 +115,35 @@ enum TUTORIAL_STATES {
 
 
 // Gameplay
+difficulty = 0;
+
+difficultyNames = ["orbita", "diorbita", "triorbita"];
+playerRecoveryAmnt = [1.0, 0.75, 0.5];
+
 waves = [
+[ // orbita
+	[ // 0
+		{time: 3.0, obj: obj_asteroidWhiteLarge},
+	],
+	[ // 1
+		{time: 1.0, obj: obj_asteroidWhiteLarge},
+		{time: 3.0, obj: obj_ufoWhiteLarge},
+		{time: 1.0, obj: obj_asteroidWhiteMedium},
+	],
+	[ // 2
+		{time: 1.0, obj: obj_asteroidGreenMedium},
+		{time: 12.0, obj: obj_asteroidGreenMedium},
+	],
+	[ // 3
+		{time: 3.0, obj: obj_ufoGreenLarge},
+		{time: 3.0, obj: obj_ufoWhiteLarge},
+	],
+	[ // 4
+		{time: 0.0, obj: obj_asteroidWhiteLarge},
+		{time: 3.0, obj: obj_asteroidGreenLarge},
+	],
+], // orbita end
+[ // diorbita
 	[ // 0
 		{time: 0.1, obj: obj_asteroidWhiteLarge},
 		{time: 0.1, obj: obj_asteroidWhiteLarge},
@@ -165,7 +193,15 @@ waves = [
 		{time: 2.0, obj: obj_asteroidGreenLarge},
 		{time: 2.0, obj: obj_asteroidGreenLarge},
 	],
-];
+], // diorbita end
+[ // triorbita
+	[ // 0
+	
+	],
+	[ // 1
+	
+	],
+]];
 
 // HUD
 roomCentre = new Vector2(room_width / 2, room_height / 2);
