@@ -51,6 +51,11 @@ playerHit = function()
 		obj_mainMenuManager.state = STATES.LOSE;
 		
 		obj_musicManager.gameExit();
+		
+		with obj_asteroidRedBase
+		{
+			hit = false;
+		}
 	}
 	else
 	{
@@ -198,7 +203,9 @@ waves = [
 ], // diorbita end
 [ // triorbita
 	[ // 0
-		{time: 2.0, obj: obj_asteroidGreenSmall},
+		{time: 2.0, obj: obj_ufoRedLarge},
+		{time: 2.0, obj: obj_ufoRedSmall},
+		{time: 2.0, obj: obj_asteroidRedLarge},
 	],
 ]];
 

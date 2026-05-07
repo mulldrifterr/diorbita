@@ -1,3 +1,4 @@
+position.add(velocity.copy().multiply(global.timeScale));
 event_inherited()
 
 // Delete if outside of circle

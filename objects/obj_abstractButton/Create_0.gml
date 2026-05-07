@@ -6,7 +6,6 @@ endPos = new Vector2(x,y);
 
 startPos = new Vector2(-100 - sprite_width, 0).add(endPos);
 rect = new Rect2(endPos, size);
-depth = -11 // in front of title
 position = startPos.copy();
 
 changePosition = function(_t)

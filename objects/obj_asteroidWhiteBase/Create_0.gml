@@ -4,7 +4,6 @@ event_inherited();
 scoreAmount = 0;
 rotateSpeed = 0;
 radius = 0;
-
 targetSpeed = 0;
 
 hit = function(_bullet)

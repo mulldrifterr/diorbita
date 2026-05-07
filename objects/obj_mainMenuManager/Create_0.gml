@@ -183,10 +183,10 @@ position_from_scale();
 /// Background
 visibleRadius = 0.0;
 bgSegments = 48; // MUST be div/ 4
-outline = true; //debug
+outline = false; //debug
 
 /// Difficulty Selection
-difficultyIdx = 0;
+difficultyIdx = 1;
 
 adjustDifficulty = function(amnt)
 {
@@ -211,4 +211,4 @@ adjustDifficulty = function(amnt)
 	}
 }
 
-difficultyNamePosition = {x:1224, y:328};
+adjustDifficulty(-3);

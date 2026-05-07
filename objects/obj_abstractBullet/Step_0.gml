@@ -1,4 +1,3 @@
-position.add(velocity.copy().multiply(global.timeScale));
 event_inherited();
 
 // Collision
