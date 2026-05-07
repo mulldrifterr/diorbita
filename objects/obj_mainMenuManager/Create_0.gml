@@ -183,4 +183,32 @@ position_from_scale();
 /// Background
 visibleRadius = 0.0;
 bgSegments = 48; // MUST be div/ 4
-outline = false; //debug
+outline = true; //debug
+
+/// Difficulty Selection
+difficultyIdx = 0;
+
+adjustDifficulty = function(amnt)
+{
+	difficultyIdx += amnt;
+	difficultyIdx = glamp(0, 2, difficultyIdx);
+	if (difficultyIdx == 0)
+	{
+		obj_difficultyButtonDown.visible = false;
+	}
+	else
+	{
+		obj_difficultyButtonDown.visible = true;
+	}
+	
+	if (difficultyIdx == 2)
+	{
+		obj_difficultyButtonUp.visible = false;
+	}
+	else
+	{
+		obj_difficultyButtonUp.visible = true;
+	}
+}
+
+difficultyNamePosition = {x:1224, y:328};

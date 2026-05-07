@@ -40,3 +40,5 @@ function draw_equ_triangle(_origin, _radius, _rotation = tau / 4, _outline = fal
 	draw_triangle(p1.x + drawOBO, p1.y + drawOBO, p2.x + drawOBO, p2.y + drawOBO, p3.x + drawOBO, p3.y + drawOBO, _outline);
 }
 
+draw_set_valign(fa_center);
+draw_set_halign(fa_center);

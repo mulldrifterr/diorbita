@@ -24,7 +24,7 @@ invincible = false;
 
 shoot = function()
 {
-	if (obj_mainMenuManager.state != STATES.WIN)
+	if (obj_mainMenuManager.state == STATES.GAME)
 	{
 		obj_gameManager.shotsFired++;
 	}

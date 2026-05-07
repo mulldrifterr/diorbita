@@ -23,13 +23,17 @@ var hpT = 0;
 if (drawWin)
 {
 	var animT = obj_mainMenuManager.t * 4 - 1;
+	if (obj_mainMenuManager.state != STATES.WIN)
+	{
+		animT = 50;
+	}
 	/// You Win!
 	var pos = Vector2_from_angle(tau/4, glerp(200 + room_height / 2, 220, ease(animT, -2))).add(roomCentre);
 	draw_text_transformed(pos.x + drawOBO, pos.y + drawOBO, "You Win!", 0.5, 0.5, 0);
 	
 	/// Difficulty
 	pos = Vector2_from_angle(tau/4, glerp(200 + room_height / 2, 295, ease(animT - 0.5, -2))).add(roomCentre);
-	draw_text_transformed(pos.x + drawOBO, pos.y + drawOBO, "diorbita", 0.25, 0.25, 0);
+	draw_text_transformed(pos.x + drawOBO, pos.y + drawOBO, difficultyNames[difficulty], 0.25, 0.25, 0);
 	
 	/// Accuracy
 	pos = Vector2_from_angle(tau * 0.5, 275).add(roomCentre);

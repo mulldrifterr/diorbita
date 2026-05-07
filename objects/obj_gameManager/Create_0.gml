@@ -25,6 +25,8 @@ startGame = function()
 	nextObstacleIdx = 0;
 	shotsFired = 0;
 	shotsHit = 0;
+	drawWin = false;
+	difficulty = obj_mainMenuManager.difficultyIdx;
 	
 	if (tutorialState == TUTORIAL_STATES.FADE)
 	{
@@ -196,10 +198,7 @@ waves = [
 ], // diorbita end
 [ // triorbita
 	[ // 0
-	
-	],
-	[ // 1
-	
+		{time: 2.0, obj: obj_asteroidGreenSmall},
 	],
 ]];
 
